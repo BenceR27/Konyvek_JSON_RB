@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Konyvek_JSON_RB"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="550" Width="1100">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
@@ -15,18 +15,33 @@
         <StackPanel Grid.Column="0" Margin="10">
             
             <Label Content="Cím"/>
-            <TextBox x:Name="cimTextBox" Margin="10"/>
+            <TextBox x:Name="cimTextBox" Margin="5"/>
             <Label Content="Szerző:"/>
-            <TextBox x:Name="szerzoTextBox" Margin="10"/>
+            <TextBox x:Name="szerzoTextBox" Margin="5"/>
             <Label Content="Kiadó neve:"/>
-            <TextBox x:Name="kiadoTextBox" Margin="10"/>
+            <TextBox x:Name="kiadoTextBox" Margin="5"/>
             <Label Content="Kiadás éve:"/>
-            <TextBox x:Name="kiadasEveTextBox" Margin="10"/>
+            <TextBox x:Name="kiadasEveTextBox" Margin="5"/>
             <Label Content="Kiadó ország:"/>
-            <TextBox x:Name="kiadoOrszagTextBox" Margin="10"/>
-
-            <Button Content="Uj könyv" Click="UjKonvyButton" Margin="10"/>
-            <Button Content="Könyv törlése" Click="KonyvTorleseButton" Margin="10"/>
+            <TextBox x:Name="kiadoOrszagTextBox" Margin="5"/>
+            <Label Content="Oldalak száma:"/>
+            <TextBox x:Name="oldalszamTextBox" Margin="5"/>
+            <SelectiveScrollingGrid>
+                <Label Content="Kategóriák:"/>
+                <ComboBox x:Name="kategoriaComboBox" Margin="5">
+                    <ComboBoxItem Content="Regény"/>
+                    <ComboBoxItem Content="Tudományos"/>
+                    <ComboBoxItem Content="Ismeretterjesztő"/>
+                    <ComboBoxItem Content="Fantasy"/>
+                    <ComboBoxItem Content="Sci-fi"/>
+                    <ComboBoxItem Content="Romantikus"/>
+                </ComboBox>
+            </SelectiveScrollingGrid>
+            <Label Content="Ár:"/>
+            <TextBox x:Name="arTextBox" Margin="5"/>
+            <RadioButton x:Name="elkeszultRadioButton" Content="Elkészült" Margin="5"/>
+            <Button Content="Uj könyv" Click="UjKonvyButton" Margin="5"/>
+            <Button Content="Könyv törlése" Click="KonyvTorleseButton" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>
