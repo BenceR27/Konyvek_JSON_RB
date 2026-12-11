@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Konyvek_JSON_RB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b972a208d24582e532ed6e6f0633f3c732a32710")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3e9237c9b31059976f24941cb3e3f9e361342305")]
 [assembly: System.Reflection.AssemblyProductAttribute("Konyvek_JSON_RB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Konyvek_JSON_RB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

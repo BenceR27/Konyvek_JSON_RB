@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" Margin="10"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" Margin="10" SelectionChanged="kivalasztas" IsReadOnly="True"/>
         <StackPanel Grid.Column="0" Margin="10">
             
             <Label Content="Cím"/>
@@ -39,8 +39,9 @@
             </SelectiveScrollingGrid>
             <Label Content="Ár:"/>
             <TextBox x:Name="arTextBox" Margin="5"/>
-            <RadioButton x:Name="elkeszultRadioButton" Content="Elkészült" Margin="5"/>
+            <CheckBox x:Name="elkeszultRadioButton" Content="Elkészült" Margin="5"/>
             <Button Content="Uj könyv" Click="UjKonvyButton" Margin="5"/>
+            <Button Content="Módosítás" Click="frissites" Margin="5"/>
             <Button Content="Könyv törlése" Click="KonyvTorleseButton" Margin="5"/>
         </StackPanel>
     </Grid>
