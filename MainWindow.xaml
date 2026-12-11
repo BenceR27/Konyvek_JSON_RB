@@ -1,0 +1,32 @@
+﻿<Window x:Class="Konyvek_JSON_RB.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Konyvek_JSON_RB"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" Margin="10"/>
+        <StackPanel Grid.Column="0" Margin="10">
+            
+            <Label Content="Cím"/>
+            <TextBox x:Name="cimTextBox" Margin="10"/>
+            <Label Content="Szerző:"/>
+            <TextBox x:Name="szerzoTextBox" Margin="10"/>
+            <Label Content="Kiadó neve:"/>
+            <TextBox x:Name="kiadoTextBox" Margin="10"/>
+            <Label Content="Kiadás éve:"/>
+            <TextBox x:Name="kiadasEveTextBox" Margin="10"/>
+            <Label Content="Kiadó ország:"/>
+            <TextBox x:Name="kiadoOrszagTextBox" Margin="10"/>
+
+            <Button Content="Uj könyv" Click="UjKonvyButton" Margin="10"/>
+            <Button Content="Könyv törlése" Click="KonyvTorleseButton" Margin="10"/>
+        </StackPanel>
+    </Grid>
+</Window>
