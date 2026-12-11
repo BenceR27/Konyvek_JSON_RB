@@ -79,12 +79,48 @@ namespace Konyvek_JSON_RB
         }
         private void kivalasztas(object sender, SelectionChangedEventArgs e)
         {
+            if (dataGrid.SelectedItem is Konyv selectedKonyv)
+            {
+                cimTextBox.Text = selectedKonyv.cim;
+                szerzoTextBox.Text = selectedKonyv.SzerzokSzoveg;
+                kiadoTextBox.Text = selectedKonyv.kiado?.nev;
+                kiadasEveTextBox.Text = selectedKonyv.kiado?.kiadas_ev.ToString();
+                kiadoOrszagTextBox.Text = selectedKonyv.kiado?.orszag;
+                oldalszamTextBox.Text = selectedKonyv.oldalszam.ToString();
+                kategoriaComboBox.Text = selectedKonyv.kategoriak?.FirstOrDefault() ?? "";
+
+                arTextBox.Text = selectedKonyv.ar.ToString();
+                elkeszultRadioButton.IsChecked = selectedKonyv.elkeszult;
+            }
 
         }
         private void frissites(object sender, RoutedEventArgs e)
         {
-            
-           
-        }
+            if (dataGrid.SelectedItem is Konyv selectedKonyv)
+            {
+                selectedKonyv.cim = cimTextBox.Text;
+
+                selectedKonyv.szerzok = szerzoTextBox.Text
+                    .Split(',')
+                    .Select(s => s.Trim())
+                    .Where(s => !string.IsNullOrEmpty(s))
+                    .ToList();
+
+                selectedKonyv.kiado.nev = kiadoTextBox.Text;
+                selectedKonyv.kiado.kiadas_ev = int.Parse(kiadasEveTextBox.Text);
+                selectedKonyv.kiado.orszag = kiadoOrszagTextBox.Text;
+                selectedKonyv.oldalszam = int.Parse(oldalszamTextBox.Text);
+
+                if (!string.IsNullOrEmpty(kategoriaComboBox.Text))
+                {
+                    selectedKonyv.kategoriak = new List<string> { kategoriaComboBox.Text };
+                }
+
+                selectedKonyv.ar = int.Parse(arTextBox.Text);
+                selectedKonyv.elkeszult = elkeszultRadioButton.IsChecked == true;
+
+                kiiras();
+
+            }
     }
 }
